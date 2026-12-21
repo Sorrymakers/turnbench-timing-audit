@@ -1,13 +1,21 @@
 # Do Aligned Scores Respect the Audio Deadline?
 ## Auditing Neural Interruption Detection at 200 ms
 
-**Yizheng Ren** · East China Normal University, Shanghai, China
+**Yizheng Ren** · East China Normal University, Shanghai, China · Research preprint v1.1
 
 [Read the paper (PDF)](paper.pdf) · [Explore the results](results/README.md) · [Citation](CITATION.cff)
 
 When a listener starts speaking over a voice agent, the agent may have only 200 ms to decide whether to yield the floor. How can we check that a detector made its prediction using only the speech available by then?
 
 **Correcting the timestamps recovered the same model choice as truncating the audio in all 13 English holdouts. Individual scores could still depend on future speech.** For WavLM Base Causal, cutting the audio after frame alignment changed ROC-AUC by just −0.000063, yet 897 of 3,524 scores moved by more than 0.01.
+
+### Can recalibration recover the same decisions?
+
+On English TurnBench, truncating the audio flipped the order of **9.59% of positive–negative pairs** for WavLM Base Causal. Ranking gains and losses nearly canceled. The detector ranked 50,899 additional pairs correctly and 50,966 previously correct pairs incorrectly.
+
+At a 5% target false-positive rate, a shared cutoff per fold gave 131 different decisions out of 3,524. Calibrating each condition separately left 118 differences. Even choosing each group's aligned cutoff **after seeing the strict decisions** left 96 disagreements. This last comparison measures the limit of a single cutoff per group on these events.
+
+[Ranking counts](results/rank_reversals.csv) · [Threshold analysis](results/threshold_limits.csv) · [Original release](https://github.com/Sorrymakers/turnbench-timing-audit/releases/tag/v1.0)
 
 ### What the audit checks
 
@@ -41,9 +49,9 @@ The paper also discusses [TurnBench](https://arxiv.org/abs/2608.25218), [the ana
 
 ### Files and citation
 
-- [Paper](paper.pdf) — five-page research preprint with methods, uncertainty estimates and limitations.
-- Vector figures — [audio deadline](figures/clock.pdf) and [cross-corpus results](figures/effects.pdf).
-- [Aggregate CSV tables and data dictionary](results/README.md) — the numbers behind the four paper tables and supporting diagnostics. Recordings, event-level scores, model weights and inference code are outside this release.
+- [Paper](paper.pdf) — six-page research preprint with methods, uncertainty estimates and limitations.
+- Companion figures — [audio deadline](figures/clock.pdf) and [cross-corpus results](figures/effects.pdf).
+- [Aggregate CSV tables and data dictionary](results/README.md) — seven summary files covering the audit and the post hoc checks. Recordings, event-level scores, model weights and inference code are outside this release.
 
 To cite the preprint, use [CITATION.cff](CITATION.cff) or the following entry.
 
@@ -52,6 +60,6 @@ To cite the preprint, use [CITATION.cff](CITATION.cff) or the following entry.
   author = {Ren, Yizheng},
   title  = {Do Aligned Scores Respect the Audio Deadline? Auditing Neural Interruption Detection at 200 ms},
   year   = {2026},
-  note   = {Research preprint, version 1.0}
+  note   = {Research preprint, version 1.1}
 }
 ```

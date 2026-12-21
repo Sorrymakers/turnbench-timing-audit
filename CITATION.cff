@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying research preprint when using these results."
 type: dataset
 title: "Aggregate results for Do Aligned Scores Respect the Audio Deadline? Auditing Neural Interruption Detection at 200 ms"
-version: "1.0"
+version: "1.1"
 authors:
   - family-names: Ren
     given-names: Yizheng
@@ -15,4 +15,4 @@ preferred-citation:
       given-names: Yizheng
       affiliation: East China Normal University
   year: 2026
-  notes: "Research preprint, version 1.0"
+  notes: "Research preprint, version 1.1"

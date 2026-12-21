@@ -1,16 +1,25 @@
 # Reading the results
 
-[Paper](../paper.pdf) · [Overview](../README.md) · [Figure 2](../figures/effects.pdf)
+[Paper](../paper.pdf) · [Overview](../README.md) · [Cross-corpus summary](../figures/effects.pdf)
 
-All five tables are aggregate summaries. Scores and AUC use a 0–1 scale. Counts refer to events, clips or held-out components as indicated. The systems are WavLM Large Anchor (`anchor`), WavLM Base Causal (`base`) and mixed-channel ESPnet TurnTaking (`espnet`).
+All seven tables are aggregate summaries. Scores and AUC use a 0–1 scale. Counts refer to events, clips or held-out components as indicated. The systems are WavLM Large Anchor (`anchor`), WavLM Base Causal (`base`) and mixed-channel ESPnet TurnTaking (`espnet`).
 
 | File | Paper location | Unit of each row |
 | --- | --- | --- |
-| [auc.csv](auc.csv) | Tables I and IV, Fig. 2a–b | One corpus and system |
-| [english_score_changes.csv](english_score_changes.csv) | Section V-B, Fig. 2c at tolerance 0.01 | Two reads of a system on the same events |
+| [auc.csv](auc.csv) | Tables III and V | One corpus and system |
+| [english_score_changes.csv](english_score_changes.csv) | Section V-A at tolerance 0.01 | Two reads of a system on the same events |
 | [hcrc_interventions.csv](hcrc_interventions.csv) | Table II | One system and read, over 128 clips |
-| [english_selection.csv](english_selection.csv) | Table III and the post hoc retimed-cache check | One selection rule and target false-positive rate |
-| [english_matched_fp.csv](english_matched_fp.csv) | Section V-C, pooled ROC check | One system at a given false-alarm count |
+| [english_selection.csv](english_selection.csv) | Table IV and the post hoc retimed-cache check | One selection rule and target false-positive rate |
+| [english_matched_fp.csv](english_matched_fp.csv) | Section V-E, pooled ROC check | One system at a given false-alarm count |
+| [rank_reversals.csv](rank_reversals.csv) | Section V-A | English Base, pooled or within conversation and channel |
+| [threshold_limits.csv](threshold_limits.csv) | Table I and Section V-A | Base, one corpus and calibration target |
+
+### New in v1.1
+
+Both summaries compare WavLM Base Causal scores at the same frame, first with the full aligned block and then with the strict prefix.
+
+- **Rank reversals.** A correctly ordered pair scores an interruption above a negative event. Neither read has ties across classes in this comparison. The reversal fraction uses the sum of gains and losses divided by all eligible pairs. The AUC change uses gains minus losses divided by the same count. Pairs share events. The restricted row includes only pairs from the same conversation and channel.
+- **Threshold limits.** Common and separate cutoffs use calibration groups outside each held-out group. The common cutoff is fitted on strict scores. The post hoc minimum holds strict decisions fixed and tries every distinct threshold partition of each held-out group's aligned scores, including flagging all or none. We sum the group minima. Only strict decisions retain the original target calibration in this diagnostic. Counts measure disagreements between decisions, not errors against human labels.
 
 ## Audio available at each read
 

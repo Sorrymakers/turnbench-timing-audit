@@ -1,0 +1,3 @@
+scope,positive_negative_pairs,newly_correct,newly_incorrect,reversed_pairs,reversed_percent,delta_auc
+all,1062603,50899,50966,101865,9.586365,-6.3053e-05
+same_conversation_and_channel,13092,703,622,1325,10.120684,0.006186984

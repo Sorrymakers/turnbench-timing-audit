@@ -1,0 +1,7 @@
+corpus,target_fpr_percent,events,groups,common_disagreements,separate_disagreements,post_hoc_minimum,groups_with_positive_minimum
+TurnBench,5,3524,13,131,118,96,13
+TurnBench,10,3524,13,223,199,166,13
+TurnBench,15,3524,13,281,269,232,13
+UBA Games,5,635,11,25,26,15,7
+UBA Games,10,635,11,40,37,28,8
+UBA Games,15,635,11,52,61,43,9
