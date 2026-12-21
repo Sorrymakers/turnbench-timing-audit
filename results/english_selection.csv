@@ -1,0 +1,10 @@
+target_fpr_pct,choice_by,anchor_folds,base_folds,espnet_folds,tp,fp,fn,tn
+5,cache,12,1,0,59,155,274,3036
+5,retimed_cache,0,0,13,100,168,233,3023
+5,strict,0,0,13,100,168,233,3023
+10,cache,12,1,0,118,311,215,2880
+10,retimed_cache,0,0,13,149,328,184,2863
+10,strict,0,0,13,149,328,184,2863
+15,cache,12,1,0,153,460,180,2731
+15,retimed_cache,0,0,13,184,484,149,2707
+15,strict,0,0,13,184,484,149,2707

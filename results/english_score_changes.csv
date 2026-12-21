@@ -1,0 +1,12 @@
+system,read_a,read_b,events,mean_abs_change,max_abs_change,count_gt_0_01
+anchor,replay,cache,3524,0.000045426,0.001924157,0
+anchor,strict,replay,3524,0.126091429,0.858170807,2593
+anchor,strict,retimed_cache,3524,0.000051789,0.003136754,0
+anchor,strict,aligned,3524,0.000051789,0.003136754,0
+base,replay,cache,3524,0.000024094,0.001510054,0
+base,strict,replay,3524,0.017722983,0.222677471,1645
+base,strict,retimed_cache,3524,0.007743984,0.122602848,895
+base,strict,aligned,3524,0.007741426,0.122456906,897
+espnet,replay,cache,3524,0.000163229,0.006210804,0
+espnet,prefix_energy,replay,3524,0.000813698,0.228258759,75
+espnet,strict,replay,3524,0.000860487,0.228258759,76

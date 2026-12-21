@@ -1,0 +1,5 @@
+system,read,clips,swap_gt_0_01,silence_gt_0_01,swap_flips_5pct,swap_flips_10pct,swap_flips_15pct
+anchor,export,128,123,125,5,12,15
+anchor,aligned,128,0,0,0,0,0
+base,export,128,98,97,18,20,27
+base,aligned,128,43,46,5,10,8
